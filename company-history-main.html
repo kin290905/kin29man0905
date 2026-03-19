@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Ontheline Group 事業進化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #B8C4D4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 28px;
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE CANVAS  1280 × 720
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: #F3F5F9;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 64px rgba(8,16,36,0.28), 0 4px 12px rgba(8,16,36,0.12);
+  flex-shrink: 0;
+}
+
+/* ━━ TOP ACCENT BAR ━━ */
+.top-bar {
+  height: 5px;
+  background: linear-gradient(90deg, #0C1A34 0%, #1B3468 35%, #2C65BC 68%, #4E8CD8 100%);
+  flex-shrink: 0;
+}
+
+/* ━━ HEADER ━━ */
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 52px 13px;
+  flex-shrink: 0;
+}
+.eyebrow {
+  font-family: 'Arial', sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 4.5px;
+  color: #2C65BC;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0C1A34;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+.subtitle {
+  font-size: 11px;
+  color: #5A6D88;
+  margin-top: 5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.hd-right {
+  text-align: right;
+  padding-top: 3px;
+}
+.brand {
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0C1A34;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.brand-sub {
+  font-family: 'Arial', sans-serif;
+  font-size: 8px;
+  color: #8898B0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ━━ HEADER RULE ━━ */
+.rule {
+  margin: 0 52px;
+  height: 1px;
+  background: linear-gradient(90deg, #0C1A34 0%, #2C65BC 45%, transparent 100%);
+  opacity: 0.18;
+  flex-shrink: 0;
+}
+
+/* ━━ MAIN AREA ━━ */
+.main {
+  flex: 1;
+  padding: 15px 36px 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Watermark globe (top-right background decoration) */
+.wm {
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  width: 180px;
+  height: 180px;
+  pointer-events: none;
+  opacity: 0.028;
+}
+
+/* ━━ TIMELINE ROW ━━ */
+.tl {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Phase unit = card + (optional connector) */
+.pu        { display: flex; align-items: center; flex: 1; }
+.pu.p4u    { flex: 1.26; }
+
+/* ━━ CARD ━━ */
+.card {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #D8E2EE;
+  border-radius: 5px;
+  padding: 15px 16px 13px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+.card.c1 { border-top: 3px solid #7A8CA8; }
+.card.c2 { border-top: 3px solid #3B70BC; }
+.card.c3 { border-top: 3px solid #1752AC; }
+.card.c4 {
+  border-top: 3px solid #0C1A34;
+  background: linear-gradient(162deg, #FFFFFF 0%, #EAF0FA 100%);
+  box-shadow: 0 8px 30px rgba(12,26,52,0.13), 0 2px 6px rgba(12,26,52,0.06);
+}
+
+/* Phase label */
+.plabel {
+  font-family: 'Arial', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.c1 .plabel { color: #7A8CA8; }
+.c2 .plabel { color: #3B70BC; }
+.c3 .plabel { color: #1752AC; }
+.c4 .plabel { color: #0C1A34; }
+
+/* Card title */
+.ctitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0C1A34;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+.c4 .ctitle { font-size: 13px; }
+
+/* Motif */
+.motif {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+/* Separator */
+.sep {
+  height: 1px;
+  background: #E2EAF5;
+  margin-bottom: 9px;
+  flex-shrink: 0;
+}
+
+/* Body */
+.cbody {
+  font-size: 9.5px;
+  color: #3C4E64;
+  line-height: 1.75;
+  flex: 1;
+}
+.cbody strong { color: #0C1A34; font-weight: 700; }
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+.tag {
+  font-family: 'Arial', sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+.c1 .tag { background: #ECF0F7; color: #586880; border: 1px solid #CDD8E8; }
+.c2 .tag { background: #EAF1FD; color: #275898; border: 1px solid #B6CCEC; }
+.c3 .tag { background: #E3EEFC; color: #133E90; border: 1px solid #A4BEE0; }
+.c4 .tag { background: #DAE8F6; color: #0C1A34; border: 1px solid #96B6D8; }
+
+/* Badges (Phase 4) */
+.badges {
+  display: flex;
+  gap: 4px;
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+.badge {
+  flex: 1;
+  background: #0C1A34;
+  border-radius: 3px;
+  padding: 5px 4px 5px;
+  text-align: center;
+}
+.bnum {
+  font-family: 'Arial', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #78B8EC;
+  display: block;
+  line-height: 1.2;
+}
+.blabel {
+  font-family: 'Arial', sans-serif;
+  font-size: 6.5px;
+  color: #7498BA;
+  letter-spacing: 0.2px;
+  display: block;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+/* Arrow connector */
+.arrow {
+  width: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ━━ PROGRESS STRIP ━━ */
+.progress-strip {
+  height: 22px;
+  margin: 6px 0 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ━━ FOOTER ━━ */
+.footer {
+  padding: 6px 52px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #DDEAF8;
+  flex-shrink: 0;
+}
+.disc {
+  font-size: 7.5px;
+  color: #96A8BA;
+  letter-spacing: 0.3px;
+}
+.fright {
+  font-family: 'Arial', sans-serif;
+  font-size: 7.5px;
+  color: #A4B2C0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- TOP BAR -->
+  <div class="top-bar"></div>
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div>
+      <div class="eyebrow">Company Evolution</div>
+      <div class="title">Ontheline Group の事業進化</div>
+      <div class="subtitle">コンサルティング基盤から、グローバル決済インフラへ</div>
+    </div>
+    <div class="hd-right">
+      <div class="brand">Ontheline Group</div>
+      <div class="brand-sub">— SoonPAY —</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- Watermark globe -->
+    <svg class="wm" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="92" stroke="#0C1A34" stroke-width="2"/>
+      <circle cx="100" cy="100" r="62" stroke="#0C1A34" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="32" stroke="#0C1A34" stroke-width="1"/>
+      <ellipse cx="100" cy="100" rx="38" ry="92" stroke="#0C1A34" stroke-width="1.5"/>
+      <line x1="8" y1="100" x2="192" y2="100" stroke="#0C1A34" stroke-width="1"/>
+      <line x1="100" y1="8" x2="100" y2="192" stroke="#0C1A34" stroke-width="1"/>
+    </svg>
+
+    <!-- TIMELINE -->
+    <div class="tl">
+
+      <!-- ── PHASE 1 ── -->
+      <div class="pu">
+        <div class="card c1">
+          <div class="plabel">Phase 1</div>
+          <div class="ctitle">戦略コンサルティング<br>基盤の構築</div>
+
+          <!-- Motif: org/architecture frame -->
+          <div class="motif">
+            <svg width="68" height="46" viewBox="0 0 68 46" fill="none">
+              <rect x="2" y="2" width="26" height="17" rx="1.5" stroke="#7A8CA8" stroke-width="1.4" fill="none"/>
+              <rect x="40" y="2" width="26" height="17" rx="1.5" stroke="#7A8CA8" stroke-width="1.4" fill="none"/>
+              <rect x="18" y="28" width="32" height="16" rx="1.5" stroke="#7A8CA8" stroke-width="1.4" fill="none"/>
+              <line x1="15" y1="19" x2="34" y2="28" stroke="#7A8CA8" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.65"/>
+              <line x1="53" y1="19" x2="34" y2="28" stroke="#7A8CA8" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.65"/>
+              <line x1="5"  y1="8"  x2="21" y2="8"  stroke="#7A8CA8" stroke-width="0.9" opacity="0.45"/>
+              <line x1="5"  y1="13" x2="18" y2="13" stroke="#7A8CA8" stroke-width="0.9" opacity="0.35"/>
+              <line x1="43" y1="8"  x2="61" y2="8"  stroke="#7A8CA8" stroke-width="0.9" opacity="0.45"/>
+              <line x1="43" y1="13" x2="58" y2="13" stroke="#7A8CA8" stroke-width="0.9" opacity="0.35"/>
+              <line x1="21" y1="34" x2="36" y2="34" stroke="#7A8CA8" stroke-width="0.9" opacity="0.38"/>
+              <line x1="21" y1="38" x2="31" y2="38" stroke="#7A8CA8" stroke-width="0.9" opacity="0.28"/>
+            </svg>
+          </div>
+
+          <div class="sep"></div>
+          <div class="cbody">
+            企業向けに<strong>戦略設計・経営改善</strong><br>
+            マーケティング支援・実行支援を通じ<br>
+            事業基盤を確立
+          </div>
+          <div class="tags">
+            <span class="tag">Strategy</span>
+            <span class="tag">Consulting</span>
+            <span class="tag">Planning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector 1→2 -->
+      <div class="arrow">
+        <svg width="28" height="14" viewBox="0 0 28 14" fill="none">
+          <line x1="1" y1="7" x2="21" y2="7" stroke="#AABDCF" stroke-width="1.2"/>
+          <polygon points="19,4 27,7 19,10" fill="#AABDCF"/>
+        </svg>
+      </div>
+
+      <!-- ── PHASE 2 ── -->
+      <div class="pu">
+        <div class="card c2">
+          <div class="plabel">Phase 2</div>
+          <div class="ctitle">機能領域の<br>拡張</div>
+
+          <!-- Motif: hub-and-spoke network -->
+          <div class="motif">
+            <svg width="68" height="46" viewBox="0 0 68 46" fill="none">
+              <circle cx="34" cy="23" r="5.5" fill="#3B70BC" opacity="0.18"/>
+              <circle cx="34" cy="23" r="3"   fill="#3B70BC" opacity="0.55"/>
+              <circle cx="10" cy="9"  r="3.2" stroke="#3B70BC" stroke-width="1.3" fill="none" opacity="0.6"/>
+              <circle cx="58" cy="9"  r="3.2" stroke="#3B70BC" stroke-width="1.3" fill="none" opacity="0.6"/>
+              <circle cx="10" cy="37" r="3.2" stroke="#3B70BC" stroke-width="1.3" fill="none" opacity="0.6"/>
+              <circle cx="58" cy="37" r="3.2" stroke="#3B70BC" stroke-width="1.3" fill="none" opacity="0.6"/>
+              <circle cx="34" cy="4"  r="2.5" stroke="#3B70BC" stroke-width="1.1" fill="none" opacity="0.5"/>
+              <circle cx="34" cy="42" r="2.5" stroke="#3B70BC" stroke-width="1.1" fill="none" opacity="0.5"/>
+              <line x1="29" y1="19" x2="13" y2="12" stroke="#3B70BC" stroke-width="0.9" opacity="0.45"/>
+              <line x1="39" y1="19" x2="55" y2="12" stroke="#3B70BC" stroke-width="0.9" opacity="0.45"/>
+              <line x1="29" y1="27" x2="13" y2="34" stroke="#3B70BC" stroke-width="0.9" opacity="0.45"/>
+              <line x1="39" y1="27" x2="55" y2="34" stroke="#3B70BC" stroke-width="0.9" opacity="0.45"/>
+              <line x1="34" y1="18" x2="34" y2="7"  stroke="#3B70BC" stroke-width="0.9" opacity="0.45"/>
+              <line x1="34" y1="28" x2="34" y2="39" stroke="#3B70BC" stroke-width="0.9" opacity="0.45"/>
+            </svg>
+          </div>
+
+          <div class="sep"></div>
+          <div class="cbody">
+            Growth・CX・Media など<br>
+            <strong>複数機能領域へ拡張</strong><br>
+            CRM・データ分析・PM を統合
+          </div>
+          <div class="tags">
+            <span class="tag">Growth</span>
+            <span class="tag">CRM</span>
+            <span class="tag">Data</span>
+            <span class="tag">Media</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector 2→3 -->
+      <div class="arrow">
+        <svg width="28" height="14" viewBox="0 0 28 14" fill="none">
+          <line x1="1" y1="7" x2="21" y2="7" stroke="#8AACCF" stroke-width="1.3"/>
+          <polygon points="19,4 27,7 19,10" fill="#8AACCF"/>
+        </svg>
+      </div>
+
+      <!-- ── PHASE 3 ── -->
+      <div class="pu">
+        <div class="card c3">
+          <div class="plabel">Phase 3</div>
+          <div class="ctitle">金融・決済ソリューション<br>領域へ発展</div>
+
+          <!-- Motif: payment card + system -->
+          <div class="motif">
+            <svg width="72" height="46" viewBox="0 0 72 46" fill="none">
+              <rect x="3" y="8" width="46" height="30" rx="3" stroke="#1752AC" stroke-width="1.5" fill="none" opacity="0.8"/>
+              <rect x="3" y="16" width="46" height="7"  fill="#1752AC" opacity="0.10"/>
+              <!-- EMV chip -->
+              <rect x="9" y="10" width="9" height="7" rx="1" stroke="#1752AC" stroke-width="1" fill="#1752AC" opacity="0.12"/>
+              <line x1="13.5" y1="10" x2="13.5" y2="17" stroke="#1752AC" stroke-width="0.7" opacity="0.45"/>
+              <line x1="9"    y1="13.5" x2="18" y2="13.5" stroke="#1752AC" stroke-width="0.7" opacity="0.45"/>
+              <!-- Card number dots -->
+              <circle cx="11" cy="30" r="1.5" fill="#1752AC" opacity="0.4"/>
+              <circle cx="16" cy="30" r="1.5" fill="#1752AC" opacity="0.4"/>
+              <circle cx="21" cy="30" r="1.5" fill="#1752AC" opacity="0.4"/>
+              <circle cx="26" cy="30" r="1.5" fill="#1752AC" opacity="0.4"/>
+              <circle cx="33" cy="30" r="1.5" fill="#1752AC" opacity="0.35"/>
+              <circle cx="38" cy="30" r="1.5" fill="#1752AC" opacity="0.35"/>
+              <!-- System node -->
+              <circle cx="61" cy="14" r="6" stroke="#1752AC" stroke-width="1.2" fill="none" opacity="0.55"/>
+              <line x1="58" y1="11" x2="64" y2="11" stroke="#1752AC" stroke-width="0.8" opacity="0.4"/>
+              <line x1="58" y1="14" x2="64" y2="14" stroke="#1752AC" stroke-width="0.8" opacity="0.4"/>
+              <line x1="58" y1="17" x2="64" y2="17" stroke="#1752AC" stroke-width="0.8" opacity="0.4"/>
+              <line x1="49" y1="19" x2="55" y2="14" stroke="#1752AC" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.5"/>
+              <!-- Lock icon -->
+              <circle cx="61" cy="33" r="4.5" stroke="#1752AC" stroke-width="1.1" fill="none" opacity="0.4"/>
+              <rect x="58.5" y="33" width="5" height="4.5" rx="0.5" stroke="#1752AC" stroke-width="1" fill="none" opacity="0.38"/>
+              <circle cx="61" cy="35" r="1" fill="#1752AC" opacity="0.3"/>
+            </svg>
+          </div>
+
+          <div class="sep"></div>
+          <div class="cbody">
+            <strong>金融周辺ソリューション</strong>・<br>
+            オンライン決済・テクノロジー領域へ<br>
+            コンサル枠を超えた事業展開
+          </div>
+          <div class="tags">
+            <span class="tag">FinTech</span>
+            <span class="tag">Payment</span>
+            <span class="tag">Technology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector 3→4 -->
+      <div class="arrow">
+        <svg width="28" height="14" viewBox="0 0 28 14" fill="none">
+          <line x1="1" y1="7" x2="21" y2="7" stroke="#4878A8" stroke-width="1.6"/>
+          <polygon points="19,4 27,7 19,10" fill="#4878A8"/>
+        </svg>
+      </div>
+
+      <!-- ── PHASE 4 ── -->
+      <div class="pu p4u">
+        <div class="card c4">
+          <div class="plabel">Phase 4 &nbsp;·&nbsp; Present</div>
+          <div class="ctitle">SoonPAY 中核の<br>グローバル決済エコシステム</div>
+
+          <!-- Motif: globe with satellite network -->
+          <div class="motif">
+            <svg width="76" height="46" viewBox="0 0 76 46" fill="none">
+              <circle cx="33" cy="23" r="16" stroke="#0C1A34" stroke-width="1.6" fill="none" opacity="0.72"/>
+              <ellipse cx="33" cy="23" rx="8" ry="16" stroke="#0C1A34" stroke-width="1"   fill="none" opacity="0.36"/>
+              <line x1="17" y1="23" x2="49" y2="23" stroke="#0C1A34" stroke-width="1"   opacity="0.30"/>
+              <line x1="18" y1="15" x2="48" y2="15" stroke="#0C1A34" stroke-width="0.8" opacity="0.26"/>
+              <line x1="18" y1="31" x2="48" y2="31" stroke="#0C1A34" stroke-width="0.8" opacity="0.26"/>
+              <!-- Satellite nodes -->
+              <circle cx="61" cy="9"  r="3.8" stroke="#2C65BC" stroke-width="1.3" fill="none" opacity="0.7"/>
+              <circle cx="66" cy="27" r="2.8" stroke="#2C65BC" stroke-width="1.2" fill="none" opacity="0.6"/>
+              <circle cx="8"  cy="12" r="2.8" stroke="#2C65BC" stroke-width="1.2" fill="none" opacity="0.6"/>
+              <circle cx="4"  cy="32" r="2.2" stroke="#2C65BC" stroke-width="1"   fill="none" opacity="0.5"/>
+              <circle cx="52" cy="41" r="2.2" stroke="#2C65BC" stroke-width="1"   fill="none" opacity="0.45"/>
+              <!-- Connection lines -->
+              <line x1="49" y1="17" x2="58" y2="11" stroke="#2C65BC" stroke-width="0.9" stroke-dasharray="2,1.5" opacity="0.55"/>
+              <line x1="49" y1="26" x2="63" y2="26" stroke="#2C65BC" stroke-width="0.9" stroke-dasharray="2,1.5" opacity="0.5"/>
+              <line x1="17" y1="17" x2="11" y2="14" stroke="#2C65BC" stroke-width="0.9" stroke-dasharray="2,1.5" opacity="0.5"/>
+              <line x1="17" y1="28" x2="6"  y2="31" stroke="#2C65BC" stroke-width="0.9" stroke-dasharray="2,1.5" opacity="0.45"/>
+              <line x1="40" y1="37" x2="51" y2="40" stroke="#2C65BC" stroke-width="0.9" stroke-dasharray="2,1.5" opacity="0.4"/>
+            </svg>
+          </div>
+
+          <div class="sep"></div>
+          <div class="cbody">
+            <strong>SoonPAY</strong> を旗艦サービスとして<br>
+            日本・アジア中心に決済基盤を拡大<br>
+            <strong>65カ国対応</strong>の越境決済ネットワーク
+          </div>
+          <div class="tags">
+            <span class="tag">SoonPAY</span>
+            <span class="tag">Global</span>
+            <span class="tag">Asia</span>
+            <span class="tag">Ecosystem</span>
+          </div>
+          <!-- Achievement badges -->
+          <div class="badges">
+            <div class="badge">
+              <span class="bnum">70,000+</span>
+              <span class="blabel">Affiliated Stores</span>
+            </div>
+            <div class="badge">
+              <span class="bnum">110,000+</span>
+              <span class="blabel">Users</span>
+            </div>
+            <div class="badge">
+              <span class="bnum">65</span>
+              <span class="blabel">Countries</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tl -->
+
+    <!-- ━━ PROGRESS STRIP: rising growth indicator ━━ -->
+    <!--
+      Card centers in 1208px main area:
+      Phase 1: ~132px  Phase 2: ~424px  Phase 3: ~716px  Phase 4: ~1042px
+      Line rises from y=19 (Phase 1) to y=4 (Phase 4)
+    -->
+    <div class="progress-strip">
+      <svg width="100%" height="22" viewBox="0 0 1208 22" preserveAspectRatio="none" fill="none">
+        <!-- Rising dashed path -->
+        <path d="M132,19 C240,17 340,15 424,13 C560,10 650,8 716,7 C840,5 960,4 1042,3"
+              stroke="#2C65BC" stroke-width="1" stroke-dasharray="5,6" opacity="0.28"/>
+        <!-- Phase dots -->
+        <circle cx="132"  cy="19" r="3"   fill="#7A8CA8" opacity="0.65"/>
+        <circle cx="424"  cy="13" r="3"   fill="#3B70BC" opacity="0.7"/>
+        <circle cx="716"  cy="7"  r="3"   fill="#1752AC" opacity="0.75"/>
+        <circle cx="1042" cy="3"  r="4.5" fill="#0C1A34" opacity="0.85"/>
+      </svg>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="disc">※公開情報を基に再構成した簡易沿革です</div>
+    <div class="fright">Ontheline Group &nbsp;|&nbsp; Confidential</div>
+  </div>
+
+</div><!-- /slide -->
+</body>
+</html>
